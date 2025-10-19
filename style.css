@@ -1,0 +1,324 @@
+:root {
+  --brand: #b22733;
+  --brand-ink: #8e1c25;
+  --ink: #222;
+  --muted: #6b6b6b;
+  --bg: #fff9f8;
+  --card: #ffffff;
+  --line: #ececec;
+  --radius: 18px;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+}
+
+a {
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== Hero ===== */
+
+header.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 72px 0 36px;
+  background: linear-gradient(180deg, #fff, #fff0f0);
+}
+
+.brand {
+  font: 800 64px/1 Montserrat, Poppins, sans-serif;
+  letter-spacing: 1px;
+  color: var(--brand);
+}
+
+.tagline {
+  max-width: 760px;
+  margin-top: 14px;
+  color: #444;
+  font-weight: 400;
+}
+
+.badge {
+  display: inline-block;
+  background: var(--brand);
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  letter-spacing: 0.2px;
+}
+
+/* ===== Nav (FULL CENTER: logo + tabs cùng giữa) ===== */
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffffd9;
+  backdrop-filter: saturate(180%) blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 0;
+}
+
+.nav .container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* ✅ cả cụm ở giữa */
+  gap: 16px;
+  flex-wrap: wrap;
+  /* mobile tự xuống hàng */
+}
+
+.nav a.logo {
+  font-weight: 800;
+  color: var(--brand);
+  padding: 8px 0;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+
+.nav .tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* ✅ các tab nằm giữa */
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.tab:hover {
+  border-color: #ddd;
+  background: #fff4f4;
+}
+
+/* ===== Search card ===== */
+
+.search-card {
+  margin: -22px auto 32px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: 22px;
+  padding: 16px;
+}
+
+.search-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr 0.8fr 0.8fr;
+  /* slot nút rộng hơn */
+  align-items: end;
+  /* căn đáy cho input + nút thẳng hàng */
+  gap: 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 4px 8px;
+}
+
+input,
+select,
+button {
+  height: 48px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  padding: 0 14px;
+  font: 500 14px Poppins, sans-serif;
+  background: #fff;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid #ffe3e5;
+  border-color: #ffd1d6;
+}
+
+.btn {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: saturate(110%);
+}
+
+/* ✅ Nút “Xem chi tiết” giữa trong field */
+
+.field button.btn {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+/* ===== Sections ===== */
+
+section {
+  padding: 44px 0;
+}
+
+h2.section-title {
+  font: 800 42px/1.1 Montserrat, Poppins, sans-serif;
+  color: var(--brand-ink);
+  margin: 0 0 22px;
+}
+
+p.lead {
+  color: #444;
+  max-width: 820px;
+}
+
+/* ===== Cards ===== */
+
+.cards {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.card {
+  grid-column: span 12;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+@media (min-width: 900px) {
+  .card {
+    grid-column: span 6;
+  }
+}
+
+.card .media {
+  aspect-ratio: 16/9;
+  background: #f6f6f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card .body {
+  padding: 18px;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #fff3f3;
+  border: 1px solid #ffe0e0;
+  color: var(--brand-ink);
+  font-size: 12px;
+  font-weight: 600;
+  margin-right: 6px;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+/* ===== Footer ===== */
+
+footer {
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(12, 1fr);
+  padding: 32px 0;
+}
+
+.footer-card {
+  grid-column: span 12;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+}
+
+@media (min-width: 900px) {
+  .footer-card {
+    grid-column: span 4;
+  }
+}
+
+/* ===== Helpers ===== */
+
+.sr {
+  position: absolute;
+  left: -9999px;
+}
+
+.thin {
+  font-weight: 300;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ===== Responsive tweaks ===== */
+
+@media (max-width: 720px) {
+  .brand {
+    font-size: 40px;
+  }
+  .search-grid {
+    grid-template-columns: 1fr;
+  }
+  .nav .container {
+    gap: 10px;
+  }
+  .nav .tabs {
+    width: 100%;
+    justify-content: center;
+  }
+}
